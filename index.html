@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COTIT Digital Flyer</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cotit: {
+                            DEFAULT: '#fb8020', // New COTIT Orange
+                            dark: '#d96c16',
+                            light: '#fc9a4d'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #09090b; /* Very dark zinc */
+            -webkit-font-smoothing: antialiased;
+            color: #fafafa;
+        }
+        
+        /* Premium Glow Effects */
+        .glow-text {
+            text-shadow: 0 0 30px rgba(251, 128, 32, 0.4);
+        }
+        .glow-box {
+            box-shadow: 0 0 60px -15px rgba(251, 128, 32, 0.15);
+        }
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            border-color: rgba(251, 128, 32, 0.5);
+            background: rgba(251, 128, 32, 0.03);
+            transform: translateY(-2px);
+        }
+
+        /* SVG Engine Animations */
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes spin-slow-reverse {
+            from { transform: rotate(360deg); }
+            to { transform: rotate(0deg); }
+        }
+        .anim-spin {
+            animation: spin-slow 12s linear infinite;
+            transform-origin: 60px 50px;
+        }
+        .anim-spin-reverse {
+            animation: spin-slow-reverse 8s linear infinite;
+            transform-origin: 60px 50px;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen py-4 sm:py-8 lg:py-12 px-3 sm:px-6 lg:px-8 relative">
+
+    <div class="fixed inset-0 pointer-events-none overflow-hidden">
+        <div class="absolute top-[-10%] left-[20%] w-[300px] sm:w-[500px] h-[300px] sm:h-[500px] rounded-full bg-cotit/10 blur-[80px] sm:blur-[120px]"></div>
+        <div class="absolute bottom-[-10%] right-[10%] w-[400px] sm:w-[600px] h-[400px] sm:h-[600px] rounded-full bg-blue-900/10 blur-[100px] sm:blur-[150px]"></div>
+    </div>
+
+    <div class="w-full max-w-[800px] bg-black relative flex flex-col rounded-[1.5rem] sm:rounded-[2rem] overflow-hidden border border-white/10 shadow-2xl z-10">
+        
+        <header class="relative z-10 flex flex-col items-center pt-8 sm:pt-14 pb-10 sm:pb-12 px-5 sm:px-12 text-center">
+            
+            <div class="w-full flex justify-between items-center mb-8 sm:mb-14">
+                <a href="https://cotit.io" target="_blank" rel="noopener noreferrer" class="hover:opacity-80 transition-opacity duration-300">
+                    <img src="https://ik.imagekit.io/cotit/LOGO/LOGO%20COTIT.svg" alt="COTIT Logo" class="h-5 sm:h-7 w-auto">
+                </a>
+                <div class="text-[9px] sm:text-xs font-bold uppercase tracking-[0.2em] text-zinc-400 bg-white/5 px-3 sm:px-4 py-1.5 rounded-full border border-white/10 backdrop-blur-md whitespace-nowrap">
+                    Operational Audit
+                </div>
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl md:text-6xl font-extrabold leading-[1.2] sm:leading-[1.1] tracking-tight mb-4 sm:mb-6 text-white">
+                Is your operation silently <br class="hidden sm:block"/>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-cotit to-cotit-light glow-text">holding you back?</span>
+            </h1>
+            
+            <h2 class="text-sm sm:text-lg md:text-xl font-medium text-zinc-400 mb-8 sm:mb-10 max-w-2xl leading-relaxed">
+                The average manufacturer operates at just <strong class="text-white bg-white/10 px-1.5 sm:px-2 py-0.5 rounded inline-block sm:inline">60–70% efficiency</strong>—leaving massive potential entirely untapped.
+            </h2>
+
+            <div class="w-full rounded-2xl sm:rounded-[2rem] relative h-[200px] sm:h-[320px] md:h-[380px] glow-box group overflow-hidden bg-black">
+                <video 
+                    src="https://ik.imagekit.io/cotit/LOGO/Looping%20banner.mp4" 
+                    autoplay 
+                    loop 
+                    muted 
+                    playsinline
+                    class="absolute inset-0 w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity duration-700"
+                ></video>
+                <div class="absolute inset-0 shadow-[inset_0_0_80px_rgba(0,0,0,0.8)] pointer-events-none"></div>
+            </div>
+        </header>
+
+        <div class="w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+
+        <section class="px-5 sm:px-12 py-10 sm:py-16 relative bg-zinc-950/50">
+            <h3 class="text-[10px] sm:text-sm font-bold tracking-[0.15em] text-zinc-500 uppercase mb-6 sm:mb-12 text-center">Where hidden friction lives</h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 mb-8 sm:mb-12 max-w-md md:max-w-none mx-auto w-full">
+                <div class="bg-black rounded-2xl p-5 sm:p-8 border border-white/5 card-hover relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-red-500/10 rounded-full blur-3xl group-hover:bg-cotit/20 transition-colors duration-500 pointer-events-none"></div>
+                    <i data-lucide="blocks" class="w-6 sm:w-8 h-6 sm:h-8 text-cotit mb-4 sm:mb-6"></i>
+                    <h4 class="text-white font-bold text-base sm:text-lg mb-2">Fragmented Systems</h4>
+                    <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">Disconnected tools, spreadsheets, and ERPs creating costly data silos.</p>
+                </div>
+                <div class="bg-black rounded-2xl p-5 sm:p-8 border border-white/5 card-hover relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-orange-500/10 rounded-full blur-3xl group-hover:bg-cotit/20 transition-colors duration-500 pointer-events-none"></div>
+                    <i data-lucide="eye-off" class="w-6 sm:w-8 h-6 sm:h-8 text-cotit mb-4 sm:mb-6"></i>
+                    <h4 class="text-white font-bold text-base sm:text-lg mb-2">Limited Visibility</h4>
+                    <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">Critical blind spots preventing real-time agility across the production floor.</p>
+                </div>
+                <div class="bg-black rounded-2xl p-5 sm:p-8 border border-white/5 card-hover relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-blue-500/10 rounded-full blur-3xl group-hover:bg-cotit/20 transition-colors duration-500 pointer-events-none"></div>
+                    <i data-lucide="timer" class="w-6 sm:w-8 h-6 sm:h-8 text-cotit mb-4 sm:mb-6"></i>
+                    <h4 class="text-white font-bold text-base sm:text-lg mb-2">Manual Bottlenecks</h4>
+                    <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">Labor-intensive workflows that drain resources and stifle scalability.</p>
+                </div>
+            </div>
+
+            <div class="flex justify-center w-full">
+                <div class="bg-white/5 backdrop-blur-md border border-white/10 text-zinc-300 px-5 sm:px-8 py-4 sm:py-3 rounded-2xl sm:rounded-full text-center text-xs sm:text-sm font-medium flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-0 shadow-lg w-full max-w-3xl">
+                    <span class="sm:mr-3 leading-snug">The true cost of inefficiency remains hidden <span class="hidden sm:inline">—</span></span>
+                    <span class="bg-cotit text-black font-bold px-4 py-1.5 rounded-full shadow-[0_0_15px_rgba(251,128,32,0.4)] whitespace-nowrap">until you map it out.</span>
+                </div>
+            </div>
+        </section>
+
+        <div class="w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+
+        <section class="px-5 sm:px-12 py-10 sm:py-16 bg-black relative">
+            <div class="absolute left-0 top-1/2 -translate-y-1/2 w-64 h-64 bg-cotit/5 rounded-full blur-[100px] pointer-events-none"></div>
+
+            <div class="flex flex-col md:flex-row gap-8 sm:gap-16 items-center">
+                <div class="w-full md:flex-1 relative z-10">
+                    <div class="inline-flex items-center px-3 py-1.5 rounded-full bg-cotit/10 text-cotit border border-cotit/20 text-[10px] sm:text-sm font-bold mb-4 sm:mb-6">
+                        <i data-lucide="zap" class="w-3 sm:w-4 h-3 sm:h-4 mr-2"></i> 10-Minute Reality Check
+                    </div>
+                    <h2 class="text-2xl sm:text-4xl md:text-5xl font-extrabold text-white mb-3 sm:mb-4 tracking-tight">Uncover your true potential</h2>
+                    <p class="text-zinc-400 text-sm sm:text-lg mb-6 sm:mb-8 leading-relaxed max-w-lg font-light">
+                        Discover the impact of a truly unified operation where your ERP, data architecture, and daily workflows run in perfect synchronization.
+                    </p>
+                    
+                    <ul class="space-y-3 sm:space-y-4">
+                        <li class="flex items-center group">
+                            <div class="bg-white/5 border border-white/10 rounded-full p-1.5 sm:p-2 mr-3 sm:mr-4 group-hover:bg-cotit/20 group-hover:border-cotit/50 transition-colors duration-300 flex-shrink-0">
+                                <i data-lucide="check" class="text-cotit w-3 sm:w-4 h-3 sm:h-4 font-bold"></i>
+                            </div>
+                            <span class="text-zinc-200 font-medium text-sm sm:text-lg group-hover:text-white transition-colors duration-300">Pinpoint hidden operational friction</span>
+                        </li>
+                        <li class="flex items-center group">
+                            <div class="bg-white/5 border border-white/10 rounded-full p-1.5 sm:p-2 mr-3 sm:mr-4 group-hover:bg-cotit/20 group-hover:border-cotit/50 transition-colors duration-300 flex-shrink-0">
+                                <i data-lucide="check" class="text-cotit w-3 sm:w-4 h-3 sm:h-4 font-bold"></i>
+                            </div>
+                            <span class="text-zinc-200 font-medium text-sm sm:text-lg group-hover:text-white transition-colors duration-300">Identify critical system limitations</span>
+                        </li>
+                        <li class="flex items-center group">
+                            <div class="bg-white/5 border border-white/10 rounded-full p-1.5 sm:p-2 mr-3 sm:mr-4 group-hover:bg-cotit/20 group-hover:border-cotit/50 transition-colors duration-300 flex-shrink-0">
+                                <i data-lucide="check" class="text-cotit w-3 sm:w-4 h-3 sm:h-4 font-bold"></i>
+                            </div>
+                            <span class="text-zinc-200 font-medium text-sm sm:text-lg group-hover:text-white transition-colors duration-300">Visualize your fully optimized floor</span>
+                        </li>
+                    </ul>
+
+                    <!-- Desktop CTA Button -->
+                    <div class="hidden md:block mt-10">
+                        <a href="https://realitycheck.cotit.io/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center bg-cotit text-black px-8 py-3.5 rounded-full text-sm font-bold shadow-[0_0_20px_rgba(251,128,32,0.3)] hover:bg-cotit-light hover:shadow-[0_0_30px_rgba(251,128,32,0.4)] transition-all duration-300 hover:-translate-y-0.5">
+                            Start Your Check
+                            <i data-lucide="arrow-right" class="w-4 h-4 ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="flex md:flex w-full max-w-[280px] sm:max-w-[340px] md:max-w-[420px] md:w-5/12 justify-center items-center relative z-10 mt-8 md:mt-0 mx-auto">
+                    <!-- Ambient Glow -->
+                    <div class="absolute inset-0 bg-cotit/10 rounded-full blur-[60px] sm:blur-[80px] pointer-events-none"></div>
+                    
+                    <!-- Enterprise Architecture Visual -->
+                    <svg viewBox="0 0 400 400" class="w-full h-auto drop-shadow-2xl z-10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <filter id="glow-orange" x="-50%" y="-50%" width="200%" height="200%">
+                                <feGaussianBlur stdDeviation="6" result="blur" />
+                                <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                            </filter>
+                            <filter id="glow-green" x="-50%" y="-50%" width="200%" height="200%">
+                                <feGaussianBlur stdDeviation="6" result="blur" />
+                                <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                            </filter>
+                            <pattern id="dot-grid" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+                                <circle cx="2" cy="2" r="1" fill="rgba(255,255,255,0.05)"/>
+                            </pattern>
+                        </defs>
+
+                        <!-- Background Grid -->
+                        <rect width="400" height="400" fill="url(#dot-grid)" rx="20"/>
+
+                        <!-- Connecting Lines -->
+                        <path d="M 80 140 C 80 220, 110 220, 140 220" stroke="#3f3f46" stroke-width="2"/>
+                        <path d="M 320 140 C 320 220, 290 220, 260 220" stroke="#3f3f46" stroke-width="2"/>
+                        <path d="M 200 320 L 200 280" stroke="#3f3f46" stroke-width="2"/>
+                        <path d="M 200 160 L 200 60" stroke="#3f3f46" stroke-width="2"/>
+
+                        <!-- Data Particles (Inputs) -->
+                        <circle r="3" fill="#fb8020" filter="url(#glow-orange)"><animateMotion dur="2.5s" repeatCount="indefinite" path="M 80 140 C 80 220, 110 220, 140 220" /></circle>
+                        <circle r="3" fill="#fb8020" filter="url(#glow-orange)"><animateMotion dur="2.5s" begin="1.25s" repeatCount="indefinite" path="M 80 140 C 80 220, 110 220, 140 220" /></circle>
+
+                        <circle r="3" fill="#fb8020" filter="url(#glow-orange)"><animateMotion dur="2.5s" repeatCount="indefinite" path="M 320 140 C 320 220, 290 220, 260 220" /></circle>
+                        <circle r="3" fill="#fb8020" filter="url(#glow-orange)"><animateMotion dur="2.5s" begin="1.25s" repeatCount="indefinite" path="M 320 140 C 320 220, 290 220, 260 220" /></circle>
+
+                        <circle r="3" fill="#fb8020" filter="url(#glow-orange)"><animateMotion dur="2.5s" repeatCount="indefinite" path="M 200 320 L 200 280" /></circle>
+                        <circle r="3" fill="#fb8020" filter="url(#glow-orange)"><animateMotion dur="2.5s" begin="1.25s" repeatCount="indefinite" path="M 200 320 L 200 280" /></circle>
+
+                        <!-- Data Particles (Outputs) -->
+                        <circle r="3" fill="#10b981" filter="url(#glow-green)"><animateMotion dur="1.5s" repeatCount="indefinite" path="M 200 160 L 200 60" /></circle>
+                        <circle r="3" fill="#10b981" filter="url(#glow-green)"><animateMotion dur="1.5s" begin="0.75s" repeatCount="indefinite" path="M 200 160 L 200 60" /></circle>
+
+                        <!-- Satellites -->
+                        <!-- ERP -->
+                        <g transform="translate(20, 90)">
+                            <rect width="120" height="50" rx="8" fill="#09090b" stroke="#3f3f46" stroke-width="1"/>
+                            <rect x="10" y="15" width="20" height="20" rx="4" fill="#18181b" stroke="#52525b" stroke-width="1"/>
+                            <rect x="14" y="19" width="12" height="12" rx="2" stroke="#a1a1aa" stroke-width="1.5"/>
+                            <path d="M 14 23 L 26 23" stroke="#a1a1aa" stroke-width="1.5"/>
+                            <path d="M 18 19 L 18 31" stroke="#a1a1aa" stroke-width="1.5"/>
+                            <text x="38" y="24" font-family="Poppins, sans-serif" font-weight="600" font-size="9" fill="#e4e4e7">ERP SYSTEM</text>
+                            <text x="38" y="36" font-family="Poppins, sans-serif" font-weight="400" font-size="7" fill="#10b981">● Connected</text>
+                        </g>
+
+                        <!-- DATA -->
+                        <g transform="translate(260, 90)">
+                            <rect width="120" height="50" rx="8" fill="#09090b" stroke="#3f3f46" stroke-width="1"/>
+                            <rect x="10" y="15" width="20" height="20" rx="4" fill="#18181b" stroke="#52525b" stroke-width="1"/>
+                            <ellipse cx="20" cy="21" rx="5" ry="2" stroke="#a1a1aa" stroke-width="1.5"/>
+                            <path d="M15 21v8c0 1.1 2.2 2 5 2s5-.9 5-2v-8" stroke="#a1a1aa" stroke-width="1.5"/>
+                            <path d="M15 25c0 1.1 2.2 2 5 2s5-.9 5-2" stroke="#a1a1aa" stroke-width="1.5"/>
+                            <text x="38" y="24" font-family="Poppins, sans-serif" font-weight="600" font-size="9" fill="#e4e4e7">LIVE DATA</text>
+                            <text x="38" y="36" font-family="Poppins, sans-serif" font-weight="400" font-size="7" fill="#10b981">● Real-time</text>
+                        </g>
+
+                        <!-- WORKFLOWS -->
+                        <g transform="translate(140, 320)">
+                            <rect width="120" height="50" rx="8" fill="#09090b" stroke="#3f3f46" stroke-width="1"/>
+                            <rect x="10" y="15" width="20" height="20" rx="4" fill="#18181b" stroke="#52525b" stroke-width="1"/>
+                            <circle cx="16" cy="21" r="2" stroke="#a1a1aa" stroke-width="1.5"/>
+                            <circle cx="24" cy="29" r="2" stroke="#a1a1aa" stroke-width="1.5"/>
+                            <path d="M 18 21 L 24 21 L 24 27" stroke="#a1a1aa" stroke-width="1.5" stroke-linejoin="round"/>
+                            <text x="38" y="24" font-family="Poppins, sans-serif" font-weight="600" font-size="9" fill="#e4e4e7">WORKFLOWS</text>
+                            <text x="38" y="36" font-family="Poppins, sans-serif" font-weight="400" font-size="7" fill="#10b981">● Automated</text>
+                        </g>
+
+                        <!-- TOP OPS -->
+                        <g transform="translate(140, 20)">
+                            <rect width="120" height="40" rx="8" fill="#09090b" stroke="#10b981" stroke-width="1.5" />
+                            <rect x="10" y="10" width="20" height="20" rx="4" fill="#10b981" fill-opacity="0.1" />
+                            <path d="M 15 20 L 18 23 L 25 15" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <text x="38" y="24" font-family="Poppins, sans-serif" font-weight="700" font-size="9" fill="#10b981">OPTIMIZED OPS</text>
+                        </g>
+
+                        <!-- CENTER ENGINE -->
+                        <g transform="translate(140, 160)">
+                            <rect width="120" height="120" rx="20" fill="#09090b" stroke="#fb8020" stroke-width="2" filter="url(#glow-orange)"/>
+                            <rect x="6" y="6" width="108" height="108" rx="14" fill="#fb8020" fill-opacity="0.05"/>
+                            
+                            <circle cx="60" cy="50" r="26" stroke="#fb8020" stroke-width="1" stroke-dasharray="4 8" class="anim-spin" />
+                            <circle cx="60" cy="50" r="18" stroke="#fb8020" stroke-width="2" stroke-dasharray="30 15" class="anim-spin-reverse" />
+                            
+                            <circle cx="60" cy="50" r="8" fill="#fb8020" filter="url(#glow-orange)"/>
+
+                            <text x="60" y="92" font-family="Poppins, sans-serif" font-weight="700" font-size="13" fill="#ffffff" text-anchor="middle" letter-spacing="1">COTIT</text>
+                            <text x="60" y="106" font-family="Poppins, sans-serif" font-weight="600" font-size="7" fill="#fb8020" text-anchor="middle" letter-spacing="2">OPTIMIZATION</text>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <section class="mx-4 sm:mx-10 mb-6 sm:mb-8 bg-cotit rounded-3xl p-5 sm:p-10 relative overflow-hidden group shadow-[0_0_40px_rgba(251,128,32,0.3)] border border-cotit-light">
+            <div class="absolute right-0 top-0 w-[150%] h-full bg-gradient-to-l from-white/20 to-transparent skew-x-12 transform translate-x-full group-hover:translate-x-[-20%] transition-transform duration-1000 ease-out pointer-events-none"></div>
+
+            <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6 md:gap-10">
+                <div class="text-center md:text-left text-black w-full md:w-auto">
+                    <div class="inline-flex items-center justify-center md:justify-start space-x-2 font-bold text-[10px] sm:text-xs uppercase tracking-[0.15em] mb-3 bg-black/10 px-3 sm:px-4 py-1.5 rounded-full border border-black/10">
+                        <i data-lucide="map-pin" class="w-3 sm:w-4 h-3 sm:h-4"></i>
+                        <span>Hannover Messe</span>
+                    </div>
+                    <div class="text-3xl sm:text-4xl md:text-5xl font-black mt-1 tracking-tighter">
+                        Hall 013 <span class="font-light opacity-30 mx-1 sm:mx-2">|</span> A34
+                    </div>
+                    <div class="mt-4 sm:mt-6 inline-flex items-center justify-center bg-black text-white px-4 sm:px-6 py-2.5 sm:py-3 rounded-full text-xs sm:text-sm font-semibold shadow-2xl w-full sm:w-auto hover:bg-zinc-900 transition-colors">
+                        <i data-lucide="clock" class="w-3 sm:w-4 h-3 sm:h-4 mr-2 text-cotit"></i>
+                        Limited sessions available daily
+                    </div>
+                </div>
+
+                <div class="bg-black p-3 rounded-2xl shadow-2xl flex flex-col items-center flex-shrink-0 border border-white/10 transform group-hover:scale-105 transition-transform duration-300 w-[180px] sm:w-[200px] md:w-auto mx-auto md:mx-0">
+                    <div class="bg-white p-2 rounded-xl mb-3 w-full flex justify-center">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=https://cotit.com/reality-check" alt="Scan for Reality Check" class="w-20 sm:w-28 h-20 sm:h-28 rounded-lg mix-blend-multiply">
+                    </div>
+                    <span class="text-[9px] sm:text-[10px] md:text-xs font-bold text-cotit uppercase tracking-[0.2em] w-full text-center pb-1">Scan to book</span>
+                </div>
+            </div>
+        </section>
+
+        <footer class="bg-black border-t border-white/10 px-5 sm:px-12 pt-5 pb-28 sm:pt-8 sm:pb-32 md:py-8 flex flex-col sm:flex-row items-center justify-between z-10 text-center sm:text-left gap-3 sm:gap-0">
+            <a href="https://cotit.io" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center sm:justify-start opacity-70 hover:opacity-100 transition-opacity">
+                <img src="https://ik.imagekit.io/cotit/LOGO/LOGO%20COTIT.svg" alt="COTIT Logo" class="h-4 sm:h-5 md:h-6 w-auto">
+            </a>
+            <div class="text-zinc-500 text-[10px] sm:text-xs md:text-sm font-medium tracking-wide">
+                Next-generation intelligence for modern manufacturing
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Mobile Fixed CTA -->
+    <div class="md:hidden fixed bottom-0 left-0 right-0 z-[100] pb-6 sm:pb-8 pt-12 px-6 sm:px-10 bg-gradient-to-t from-[#09090b] via-[#09090b]/95 to-transparent pointer-events-none flex justify-center">
+        <a href="https://realitycheck.cotit.io/" target="_blank" rel="noopener noreferrer" class="pointer-events-auto flex w-full max-w-[360px] items-center justify-center bg-cotit text-black px-6 py-4 rounded-full text-base font-bold shadow-[0_15px_40px_rgba(251,128,32,0.4)] hover:bg-cotit-light transition-all duration-300">
+            Start Your Check
+            <i data-lucide="arrow-right" class="w-5 h-5 ml-2"></i>
+        </a>
+    </div>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
